@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Form</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Complete Your Order</h1>
+    <p>Enter your details below</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h3 id="planName">Selected Plan</h3>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter Your Name">
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter Your Email">
+
+        <button onclick="placeOrder()">
+            Continue to Payment
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+let plan = localStorage.getItem("selectedPlan");
+
+if(plan){
+    document.getElementById("planName").innerHTML = "Plan: " + plan;
+}else{
+    document.getElementById("planName").innerHTML = "No Plan Selected";
+}
+
+function placeOrder(){
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+
+    if(name=="" || email==""){
+        alert("Please fill all details.");
+        return;
+    }
+
+    let orderID = "ORD-" + Math.floor(Math.random()*100000);
+
+    let orderData = {
+        id: orderID,
+        name: name,
+        email: email,
+        plan: plan
+    };
+
+    localStorage.setItem("orderData", JSON.stringify(orderData));
+
+    window.location.href = "confirmation.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

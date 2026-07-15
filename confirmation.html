@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Confirmation</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Complete Your Payment</h1>
+    <p>Please pay using the EasyPaisa account below</p>
+</header>
+
+<div class="container">
+
+    <div class="payment-box">
+
+        <h2>Your Order Details</h2>
+
+        <div id="details"></div>
+
+        <div id="price" class="price"></div>
+
+        <hr style="margin:20px 0;">
+
+        <h3>EasyPaisa Account</h3>
+
+        <h2 class="number">03243846469</h2>
+
+        <p>
+            After completing the payment, send your payment screenshot on WhatsApp.
+        </p>
+
+        <button onclick="copyNumber()">
+            📋 Copy EasyPaisa Number
+        </button>
+
+        <br><br>
+
+        <a id="waLink" target="_blank">
+            <button type="button">
+                📲 Send Screenshot on WhatsApp
+            </button>
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+let data = JSON.parse(localStorage.getItem("orderData"));
+
+let prices = {
+    "Normal Card":100,
+    "Gold Card":200,
+    "Premium Card":300,
+    "Platinum Card":500
+};
+
+if(data){
+
+    let amount = prices[data.plan] || 0;
+
+    document.getElementById("details").innerHTML = `
+        <p><strong>Order ID:</strong> ${data.id}</p>
+        <p><strong>Name:</strong> ${data.name}</p>
+        <p><strong>Email:</strong> ${data.email}</p>
+        <p><strong>Selected Plan:</strong> ${data.plan}</p>
+    `;
+
+    document.getElementById("price").innerHTML =
+    `<h2>Total Amount: $${amount}</h2>`;
+
+    let message =
+`Hello,
+
+I have completed my payment.
+
+Order ID: ${data.id}
+Name: ${data.name}
+Plan: ${data.plan}
+Amount: $${amount}
+
+I am sending the payment screenshot.`;
+
+    document.getElementById("waLink").href =
+    "https://wa.me/923230895489?text=" + encodeURIComponent(message);
+
+}else{
+
+    document.getElementById("details").innerHTML =
+    "<h3>No Order Found!</h3>";
+
+}
+
+function copyNumber(){
+
+    navigator.clipboard.writeText("03243846469");
+
+    alert("EasyPaisa Number Copied Successfully!");
+
+}
+
+</script>
+
+</body>
+</html>
